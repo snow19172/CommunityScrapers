@@ -8,6 +8,7 @@ Scraper has been tested on 2026-10-02
 | Alt Erotic            | https://alterotic.com/videos/nicole-rae-give-taylor-steele-a-sloppy-bj-then-squirts-all-over-him                                  |
 | Amazing Films         | https://amazingfilms.com/videos/lilas-wild-ride                                                                                   |
 | Anal Only             | https://tour.analonly.com/scenes/lola-and-isabel-throw-some-ass                                                                   |
+| BareTwinks            | https://tour.baretwinks.com/videos/horny-studs-end-night-with-creampie                                                            |
 | Beddable Boys         | https://www.gaylifenetwork.com/videos/hunter-wylde-fucks-tyler-bradley?scene_code=bb174_hunterwylde_tylerbradley                  |
 | Bemefi                | https://bemefi.com/videos/my-little-sweet-pussy-9-scene-3                                                                         |
 | Benefit Monkey        | https://www.benefitmonkey.com/scenes/anna-de-ville-dirty-maid-gives-me-a-messy-saliva-filled-blowjob                              |
@@ -16,6 +17,7 @@ Scraper has been tested on 2026-10-02
 | BJ Raw                | https://bjraw.com/videos/face-painting-isabella                                                                                   |
 | Blake Mason           | https://blakemason.com/videos/BM1650_Max_Duran_And_Roni_Yarz                                                                      |
 | Bopping Babes         | https://boppingbabes.com/videos/red-or-dead                                                                                       |
+| BoyCrush              | https://tour.baretwinks.com/videos/patrick-penetrates-tyson                                                                       |
 | Collective Corruption | https://collectivecorruption.com/videos/connective-tissues                                                                        |
 | Come Inside           | https://www.comeinside.com/videos/a-two-cock-massage-for-victoria                                                                 |
 | CosplayXGirls         | https://cosplayxgirls.com/videos/team-aqua-gangbang                                                                               |
@@ -45,6 +47,7 @@ Scraper has been tested on 2026-10-02
 | Homo Scene            | https://www.emonetwork.com/videos/preston-loves-to-show-off-his-wanking-technique?scene_code=hs0006_prestonandrews                |
 | Inked POV             | https://inkedpov.com/scenes/pool-side-hook-up-with-brenna                                                                         |
 | Inserted              | https://inserted.com/videos/lunas-backdoor-bash                                                                                   |
+| Jamie Young           | https://jamie-young.com/videos/delicious-pov-facial-and-swallow                                                                   |
 | JAV888                | https://jav888.com/videos/megumi-iwabuchi                                                                                         |
 | JavHub                | https://tour.javhub.com/videos/shizuku-iori-1                                                                                     |
 | Jizz Addiction        | https://www.jizzaddiction.com/scenes/potters-got-a-magic-cock                                                                     |

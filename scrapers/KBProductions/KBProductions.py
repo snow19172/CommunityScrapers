@@ -29,7 +29,6 @@ studio_map = {
     "alterotic.com": "Alt Erotic",
     "amazingfilms.com": "Amazing Films",
     "analonly.com": "Anal Only",
-    "analjesse.com": "Anal Jesse",
     "beddableboys.com": "Beddable Boys",
     "baretwinks.com": "BareTwinks",
     "bemefi.com": "Bemefi",
@@ -37,17 +36,14 @@ studio_map = {
     "bestbareback.com": "Best Bareback",
     "biggulpgirls.com": "Big Gulp Girls",
     "bjraw.com": "BJ Raw",
-    "blackbullchallenge.com": "Black Bull Challenge",
     "blakemason.com": "Blake Mason",
     "blakemason-after-hours.com": "Blake Mason",
     "boppingbabes.com": "Bopping Babes",
     "boycrush.com": "BoyCrush",
-    "cannonprod.com": "Cannon Productions",
     "collectivecorruption.com": "Collective Corruption",
     "comeinside.com": "Come Inside",
     "cosplayxgirls.com": "CosplayXGirls",
     "cougarseason.com": "Cougar Season",
-    "creampiethais.com": "Creampie Thais",
     "darkshade.com": "Darkshade",
     "members.darkshade.com": "Darkshade",
     "deepthroatsirens.com": "Deepthroat Sirens",
@@ -238,7 +234,16 @@ def fix_url(url: str) -> str:
     return tour_url(url)
 
 
-def strip_tags(markup: str) -> str:
+PARAGRAPH, LINE = "\f", "\v"
+PARAGRAPH_TAGS = {"p", "h1", "h2", "h3", "h4", "h5", "h6", "blockquote"}
+LINE_TAGS = {"div", "li"}
+# These style their descriptions with white-space: pre-line or pre-wrap
+SHOWS_NEWLINES = ("edwardjames.com", "sextapes.com")
+
+
+def strip_tags(markup: str, page_url: str) -> str:
+    shows_newlines = any(site in page_url for site in SHOWS_NEWLINES)
+
     class ToPlainText(HTMLParser):
         def __init__(self):
             super().__init__()
@@ -247,15 +252,33 @@ def strip_tags(markup: str) -> str:
             self.convert_charrefs = True
             self.text = []
 
+        def handle_starttag(self, tag, attrs):
+            if tag == "br":
+                self.text.append("\n")
+
+        def handle_endtag(self, tag):
+            if tag in PARAGRAPH_TAGS:
+                self.text.append(PARAGRAPH)
+            elif tag in LINE_TAGS:
+                self.text.append(LINE)
+
         def handle_data(self, data):
-            self.text.append(data)
+            # Most sites show the newlines in their text as spaces
+            self.text.append(data if shows_newlines else re.sub(r"\s*\n\s*", " ", data))
 
         def get_data(self):
-            return "".join(self.text)
+            # block boundaries do not stack the way consecutive <br>s do
+            return re.sub(
+                r"[ \n\f\v]*[\n\f\v][ \n\f\v]*",
+                lambda run: (
+                    "\n\n" if PARAGRAPH in run[0] or run[0].count("\n") > 1 else "\n"
+                ),
+                "".join(self.text),
+            )
 
     s = ToPlainText()
     # Some sites escape their markup, which would otherwise come out as visible tags
-    s.feed(html.unescape(markup))
+    s.feed(html.unescape(markup).replace("\r\n", "\n"))
     s.close()
     return normalize("NFKD", s.get_data()).strip()
 
@@ -378,7 +401,7 @@ def to_scraped_performer(raw_performer: dict, page_url: str) -> ScrapedPerformer
         performer["images"] = [torso_variant(image)]
 
     if details := strip_tags(
-        raw_performer.get("bio") or raw_performer.get("details") or ""
+        raw_performer.get("bio") or raw_performer.get("details") or "", page_url
     ):
         performer["details"] = details
 
@@ -497,7 +520,7 @@ def to_scraped_scene_from_content(raw_scene: dict, page_url: str) -> ScrapedScen
         scene["title"] = title
     if date := raw_scene.get("publish_date"):
         scene["date"] = date[:10].replace("/", "-")
-    if details := strip_tags(raw_scene.get("description") or ""):
+    if details := strip_tags(raw_scene.get("description") or "", page_url):
         scene["details"] = details
     if code := get_code(site, raw_scene):
         scene["code"] = code
@@ -577,7 +600,7 @@ def to_scraped_scene_from_video(raw_scene: dict, page_url: str) -> ScrapedScene:
         scene["title"] = title
     if date := raw_scene.get("createdAt"):
         scene["date"] = date[:10].replace("/", "-")
-    if details := strip_tags(raw_scene.get("description") or ""):
+    if details := strip_tags(raw_scene.get("description") or "", page_url):
         scene["details"] = details
     if scene_id := dig(raw_scene, ("id", "_id")):
         scene["code"] = str(scene_id)
